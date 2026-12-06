@@ -48,8 +48,8 @@ Each project has its own `docker-compose.<project_name>.yaml` and `Dockerfile.<p
 
 - **OS**: Linux or macOS  
 - **Docker**: Installed and running  
-- **Python**: 3.13 (`>=3.13,<3.14`); use `poetry install --sync`  
-- **Poetry**: For dependency management  
+- **Python**: 3.13 (`>=3.13,<3.14`); install dependencies with `poetry sync`  
+- **Poetry**: 2.x, for dependency management  
 
 Set the base directory where shared ML assets and configs are stored:
 
@@ -144,6 +144,13 @@ Run unit tests with Poetry:
 
 ```bash
 poetry run pytest tests/
+```
+
+CI also checks formatting and lint. Run the same checks locally with:
+
+```bash
+poetry run black --check .
+poetry run flake8 .
 ```
 
 ## CI
