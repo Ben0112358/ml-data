@@ -25,12 +25,14 @@ LOGS_DIR = pl.Path(
     or (ENV_VAR_ML_HOMELAB_ROOT / os.environ.get("LOGS_DIR", ""))
 )
 
-for var_name, path in [
-    ("RAW_DATA_DIR", RAW_DATA_DIR),
-    ("CLEAN_DATA_DIR", CLEAN_DATA_DIR),
-    ("LOGS_DIR", LOGS_DIR),
+for var_name, config_key in [
+    ("RAW_DATA_DIR", "raw_data"),
+    ("CLEAN_DATA_DIR", "clean_data"),
+    ("LOGS_DIR", "data_logs"),
 ]:
-    if path.name == "":
+    if not (
+        CONFIG.get("paths", {}).get(config_key) or os.environ.get(var_name)
+    ):
         raise RuntimeError(
             f"{var_name} must be set in CONFIG_PATH or "
             f"as an environment variable."
