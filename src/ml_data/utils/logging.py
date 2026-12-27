@@ -18,6 +18,7 @@ def setup_logging():
         console_handler.setFormatter(formatter)
         logger.addHandler(console_handler)
 
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
         file_handler = logging.FileHandler(log_file_path)
         file_handler.setLevel(logging.DEBUG)
         file_handler.setFormatter(formatter)

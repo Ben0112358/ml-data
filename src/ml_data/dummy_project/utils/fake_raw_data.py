@@ -8,4 +8,5 @@ def generate_fake_raw_dummy_data(path: pl.Path):
     X = pd.DataFrame(X, columns=[f"feature_{i}" for i in range(X.shape[1])])
     y = pd.Series(y, name="target").to_frame()
     df = pd.concat([X, y], axis=1)
+    path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path)
